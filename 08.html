@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>카페굿웨더 범계 — 디자인 시안 08 모던 카드 그리드</title>
+<meta name="description" content="안양 범계역 카페굿웨더 범계. 케이크와 디저트, 커피. 매일 12:30–23:00.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f4f5f7;--card:#fff;--ink:#12161c;--body:#4d5560;--muted:#8a929c;
+  --accent:#3d5afe;--accent-soft:#eef1ff;--line:#e6e8ec;--radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:16px;line-height:1.65;letter-spacing:-0.012em;word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+.demo-badge{position:fixed;top:14px;right:14px;z-index:90;font-size:11px;letter-spacing:.06em;color:#5b636e;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(244,245,247,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,0,0,.05)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-0.02em}
+.nav .brand i{width:24px;height:24px;border-radius:7px;background:var(--accent);display:block;
+  box-shadow:0 2px 6px rgba(61,90,254,.35)}
+.nav .menu{display:flex;gap:6px;font-size:13.5px;color:var(--body)}
+.nav .menu a{padding:8px 12px;border-radius:9px}
+.nav .menu a:hover{background:#fff;color:var(--ink)}
+.nav .cta{background:var(--ink);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;font-weight:600}
+
+/* hero */
+.hero{padding:52px 0 28px}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#2b3ba8;
+  background:var(--accent-soft);border:1px solid #dde3ff;padding:6px 12px;border-radius:999px}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.18;letter-spacing:-0.045em;font-weight:800;margin-top:20px}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{margin-top:18px;color:var(--body);font-size:16px;max-width:480px}
+.hero .btns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.hero .btns a{font-size:14px;font-weight:600;padding:13px 20px;border-radius:11px}
+.hero .btns .pri{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(61,90,254,.25)}
+.hero .btns .sec{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.hero .stats{display:flex;gap:22px;margin-top:30px;color:var(--muted);font-size:12px}
+.hero .stats b{display:block;font-size:15px;color:var(--ink);font-weight:700;letter-spacing:-0.01em}
+.viz{position:relative}
+.viz .shot{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(20,30,60,.35);background:#fff}
+.viz .shot img{width:100%;height:440px;object-fit:cover}
+.viz .float{position:absolute;left:-16px;bottom:-18px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px;box-shadow:0 12px 30px -12px rgba(20,30,60,.25);min-width:210px}
+.viz .float small{font-size:10.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.viz .float b{display:block;font-size:14px;margin-top:3px;letter-spacing:-0.02em}
+.viz .float span{font-size:12px;color:var(--accent);font-weight:600}
+.viz .tag{position:absolute;right:14px;top:14px;background:rgba(18,22,28,.78);color:#fff;
+  font-size:11px;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+
+/* cards */
+.section{padding:44px 0}
+.section .title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
+.section .title h2{font-size:22px;letter-spacing:-0.03em;font-weight:700}
+.section .title span{font-size:12.5px;color:var(--muted)}
+
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ico{width:38px;height:38px;border-radius:11px;background:#f2f4f7;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;letter-spacing:.02em;color:#3c4a5a;margin-bottom:14px}
+.card h3{font-size:15px;font-weight:700;letter-spacing:-0.02em}
+.card p{font-size:13.5px;color:var(--body);margin-top:6px;line-height:1.7}
+.card .big{font-size:19px;font-weight:700;letter-spacing:-0.02em;margin-top:4px}
+.card .link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--accent);font-weight:600;margin-top:12px}
+.card .link:after{content:"→";font-size:12px}
+
+/* menu card grid */
+.menu-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px 26px 26px;overflow:hidden}
+.menu-head{display:flex;align-items:baseline;gap:10px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.menu-head strong{font-size:13px;font-weight:600;letter-spacing:-0.01em}
+.menu-head span{font-size:11.5px;color:var(--muted);margin-left:auto}
+.mcols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 34px;margin-top:6px}
+.mcols h4{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:22px 0 8px}
+.mcols ul{list-style:none}
+.mcols li{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 0;border-bottom:1px solid #f0f2f5}
+.mcols li span:last-child{color:#2c3340;font-weight:600;white-space:nowrap}
+.menu-foot{display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:12px;color:var(--muted)}
+
+/* gallery */
+.gal-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal figure{position:relative;border-radius:12px;overflow:hidden}
+.gal img{width:100%;height:230px;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);
+  font-size:11px;padding:4px 9px;border-radius:999px;color:#3c4450;font-weight:600}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.visit .card{padding:26px}
+.htable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+.htable td{padding:8px 0;border-bottom:1px solid #f0f2f5;color:var(--body)}
+.htable td:last-child{text-align:right;color:var(--ink);font-weight:600}
+.visit .addr{font-size:15px;line-height:1.8;margin-top:8px}
+.visit .addr b{font-weight:700}
+.visit .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.visit .actions a{font-size:13px;font-weight:600;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.visit .actions a.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pillrow span{font-size:11.5px;background:#f4f6f9;border-radius:999px;padding:5px 10px;color:#5b636e}
+
+footer{padding:26px 0 112px;font-size:12px;color:var(--muted)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:18px}
+
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;gap:8px;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#fff;
+  border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.cta a{flex:1;text-align:center;padding:13px 0;font-size:14px;font-weight:600;border-radius:10px}
+.cta .call{background:var(--accent);color:#fff}
+.cta .kakao{background:#f4f6f9;color:#2c3340}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .nav .menu{display:none}
+  .nav .in{height:58px}
+  .hero{padding:26px 0 12px}
+  .hero .grid{grid-template-columns:1fr;gap:28px}
+  .hero h1{font-size:31px}
+  .hero p.lead{font-size:14.5px}
+  .hero .stats{gap:16px;font-size:11px}
+  .viz .shot img{height:300px}
+  .viz .float{left:8px;bottom:-14px;padding:10px 13px;min-width:0}
+  .viz .float b{font-size:13px}
+  .section{padding:30px 0}
+  .section .title{flex-direction:column;gap:4px}
+  .cards3{grid-template-columns:1fr;gap:10px}
+  .card{padding:18px}
+  .menu-card{padding:4px 16px 18px}
+  .menu-head{top:58px;overflow-x:auto;padding:12px 0}
+  .mcols{grid-template-columns:1fr;gap:0}
+  .mcols h4{margin-top:18px}
+  .gal{grid-template-columns:1fr 1fr;gap:8px}
+  .gal img{height:130px}
+  .visit{grid-template-columns:1fr}
+  .visit .card{padding:20px}
+  footer{padding-bottom:104px}
+  .cta{display:flex}
+}
+</style>
+</head>
+<body>
+<!-- 실사용 시 아래 배지 한 줄을 삭제하세요 -->
+<div class="demo-badge">디자인 시안</div>
+
+<nav class="nav">
+  <div class="wrap in">
+    <div class="brand"><i></i>카페굿웨더 범계</div>
+    <div class="menu"><a href="#menu">메뉴</a><a href="#space">매장</a><a href="#visit">오시는 길</a></div>
+    <a class="cta" href="tel:050713504366">0507-1350-4366</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="grid">
+      <div>
+        <span class="chip"><i></i>범계역 3번 출구 288m</span>
+        <h1>오늘의 케이크와<br>커피 한 잔,<br><span>동화프라자 3층</span></h1>
+        <p class="lead">디저트 25종, 음료 43종. 넓은 홀과 창가 자리에서 천천히 머물다 가세요. 매일 12:30에 열고 23:00에 닫습니다.</p>
+        <div class="btns">
+          <a class="pri" href="tel:050713504366">전화하기</a>
+          <a class="sec" href="https://map.naver.com/p/entry/place/1683240777" target="_blank" rel="noopener">지도에서 보기</a>
+        </div>
+        <div class="stats">
+          <div><b>4.9</b>네이버 평점</div>
+          <div><b>2,339</b>리뷰</div>
+          <div><b>12:30–23:00</b>매일</div>
+        </div>
+      </div>
+      <div class="viz">
+        <div class="shot">
+          <img src="assets/img/i-display.jpg" alt="카페굿웨더 범계 디저트 진열장" width="1400" height="1050">
+        </div>
+        <div class="tag">3F · 동화프라자</div>
+        <div class="float">
+          <small>오늘의 케이크</small>
+          <b>망고 치즈케이크</b>
+          <span>9,000원</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="title"><h2>한눈에 보기</h2><span>매장 정보</span></div>
+    <div class="cards3">
+      <div class="card">
+        <div class="ico">TIME</div>
+        <h3>영업시간</h3>
+        <p class="big">매일 12:30 – 23:00</p>
+        <p>라스트오더 22:00</p>
+      </div>
+      <div class="card">
+        <div class="ico">MAP</div>
+        <h3>위치</h3>
+        <p>경기 안양시 동안구 평촌대로217번길 25</p>
+        <p>동화프라자 3층 302·303호</p>
+        <a class="link" href="https://map.naver.com/p/entry/place/1683240777" target="_blank" rel="noopener">네이버 지도</a>
+      </div>
+      <div class="card">
+        <div class="ico">CAKE</div>
+        <h3>홀케이크 예약</h3>
+        <p class="big">52,000원</p>
+        <p>망고 · 오렌지&amp;자몽 · 3일 전 예약</p>
+        <a class="link" href="tel:050713504366">전화 예약</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="title"><h2>메뉴</h2><span>일부 메뉴 · 가격은 매장 사정에 따라 달라질 수 있습니다</span></div>
+    <div class="menu-card">
+      <div class="menu-head"><strong>일부 메뉴</strong><span>단위: 원 · 2026.12.05 기준</span></div>
+      <div class="mcols">
+        <div>
+          <h4>DESSERT</h4>
+          <ul>
+            <li><span>생과일케이크</span><span>8,400</span></li>
+            <li><span>바스크치즈케이크</span><span>8,800</span></li>
+            <li><span>티라미수바스크치즈케이크</span><span>8,200</span></li>
+            <li><span>말차갸또</span><span>7,800</span></li>
+            <li><span>샤인머스캣 케이크</span><span>8,800</span></li>
+            <li><span>망고타르트</span><span>9,000</span></li>
+            <li><span>에그타르트</span><span>4,500</span></li>
+            <li><span>황치즈 휘낭시에</span><span>3,800</span></li>
+            <li><span>앙버터 휘낭시에</span><span>4,000</span></li>
+            <li><span>황치즈베이글산도</span><span>8,400</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>COFFEE &amp; TEA</h4>
+          <ul>
+            <li><span>아메리카노</span><span>5,200</span></li>
+            <li><span>카페라떼</span><span>5,500</span></li>
+            <li><span>바닐라라떼</span><span>5,800</span></li>
+            <li><span>콜드브루</span><span>5,500</span></li>
+            <li><span>솔티크림말차라테</span><span>6,700</span></li>
+            <li><span>우베 딸기라떼</span><span>7,400</span></li>
+            <li><span>밤크림 밀크티</span><span>6,800</span></li>
+            <li><span>애플시나몬티</span><span>6,800</span></li>
+            <li><span>얼그레이 라벤더</span><span>6,400</span></li>
+            <li><span>히비스커스 베리</span><span>6,400</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>WHOLE CAKE</h4>
+          <ul>
+            <li><span>망고 홀케이크</span><span>52,000</span></li>
+            <li><span>오렌지&amp;자몽 홀케이크</span><span>52,000</span></li>
+            <li><span>8조각 홀케이크</span><span>변동</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="menu-foot"><span>단위: 원</span><span>2026.12.05 기준</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="space">
+    <div class="title"><h2>매장 사진</h2><span>홀 · 창가 · 디저트</span></div>
+    <div class="gal-card">
+      <div class="gal">
+        <figure><img src="assets/img/i-room.jpg" alt="홀" loading="lazy"><figcaption>홀</figcaption></figure>
+        <figure><img src="assets/img/d-mango-slice.jpg" alt="케이크" loading="lazy"><figcaption>케이크</figcaption></figure>
+        <figure><img src="assets/img/dr-latte.jpg" alt="라떼" loading="lazy"><figcaption>커피</figcaption></figure>
+        <figure><img src="assets/img/i-window.jpg" alt="창가" loading="lazy"><figcaption>창가</figcaption></figure>
+        <figure><img src="assets/img/cake-cups.jpg" alt="컵 디저트" loading="lazy"><figcaption>컵 디저트</figcaption></figure>
+        <figure><img src="assets/img/i-seats-1.jpg" alt="좌석" loading="lazy"><figcaption>좌석</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit">
+    <div class="title"><h2>오시는 길</h2><span>범계역 3번 출구에서 도보 4분</span></div>
+    <div class="visit">
+      <div class="card">
+        <h3>카페굿웨더 범계</h3>
+        <p class="addr"><b>경기 안양시 동안구 평촌대로217번길 25</b><br>동화프라자 3층 302·303호<br><span style="color:#8a929c;font-size:13px">지번 호계동 1049-2</span></p>
+        <div class="actions">
+          <a class="pri" href="tel:050713504366">전화하기</a>
+          <a href="https://map.naver.com/p/entry/place/1683240777" target="_blank" rel="noopener">네이버 지도</a>
+          <a href="https://map.kakao.com/link/to/%EC%B9%B4%ED%8E%98%EA%B5%BF%EC%9B%A8%EB%8D%94%20%EB%B2%94%EA%B3%84,37.3904377,126.9544617" target="_blank" rel="noopener">길찾기</a>
+        </div>
+        <div class="pillrow"><span>포장</span><span>단체석</span><span>예약</span><span>무선 인터넷</span><span>간편결제</span><span>남/녀 화장실 구분</span></div>
+      </div>
+      <div class="card">
+        <h3>영업시간</h3>
+        <table class="htable">
+          <tbody>
+            <tr><td>월요일</td><td>12:30 – 23:00</td></tr>
+            <tr><td>화요일</td><td>12:30 – 23:00</td></tr>
+            <tr><td>수요일</td><td>12:30 – 23:00</td></tr>
+            <tr><td>목요일</td><td>12:30 – 23:00</td></tr>
+            <tr><td>금요일</td><td>12:30 – 23:00</td></tr>
+            <tr><td>토요일</td><td>12:30 – 23:00</td></tr>
+            <tr><td>일요일</td><td>12:30 – 23:00</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px;color:#8a929c;margin-top:8px">라스트오더 22:00</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <span>카페굿웨더 범계 · 경기 안양시 동안구 평촌대로217번길 25 동화프라자 3층 · 0507-1350-4366</span>
+      <span>주식회사 비전에서 제작</span>
+    </div>
+  </footer>
+</main>
+
+<div class="cta">
+  <a class="call" href="tel:050713504366">전화하기</a>
+  <a class="kakao" href="https://pf.kakao.com/_BnWWG" target="_blank" rel="noopener">카카오톡 문의</a>
+</div>
+</body>
+</html>
