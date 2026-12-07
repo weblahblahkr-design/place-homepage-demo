@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>플레이스 홈페이지 시안 10종 — 카페굿웨더 범계</title>
+<meta name="description" content="네이버 플레이스 데이터로 만든 원페이지 홈페이지 시안 10종. 샘플 매장 카페굿웨더 범계.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#f6f6f4;--ink:#141414;--sub:#70706b;--line:#e2e1dc;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:-0.01em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.demo-badge{position:fixed;top:14px;right:14px;z-index:90;font-size:11px;letter-spacing:.08em;color:#666;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+header{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+header .kicker{font-size:11.5px;letter-spacing:.2em;color:var(--sub);text-transform:uppercase}
+header h1{font-size:clamp(28px,4vw,42px);letter-spacing:-0.04em;font-weight:700;margin-top:14px;line-height:1.25}
+header p{margin-top:14px;color:#4a4a46;max-width:640px;font-size:15px}
+header .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:12.5px;color:var(--sub)}
+header .meta b{color:var(--ink);font-weight:600}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:36px 0 20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:transform .25s ease, box-shadow .25s ease}
+.item:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(0,0,0,.35)}
+.item .shot{position:relative;background-color:#eceae5;overflow:hidden;aspect-ratio:16/10;
+  background-image:url("assets/img/thumbs.jpg");background-size:500% 200%;background-repeat:no-repeat}
+.shot.t1{background-position:0% 0%}.shot.t2{background-position:25% 0%}.shot.t3{background-position:50% 0%}
+.shot.t4{background-position:75% 0%}.shot.t5{background-position:100% 0%}.shot.t6{background-position:0% 100%}
+.shot.t7{background-position:25% 100%}.shot.t8{background-position:50% 100%}.shot.t9{background-position:75% 100%}
+.shot.t10{background-position:100% 100%}
+.item .no{position:absolute;left:12px;top:12px;background:rgba(20,20,20,.82);color:#fff;
+  font-size:11px;letter-spacing:.12em;padding:5px 9px;border-radius:4px}
+.item .body{padding:18px 20px 20px}
+.item h2{font-size:17px;letter-spacing:-0.025em;font-weight:700;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item h2 span{font-size:11.5px;color:var(--sub);font-weight:400;letter-spacing:0}
+.item p{margin-top:6px;font-size:13.5px;color:#55554f;line-height:1.65}
+.item .go{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+  border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+.notes{margin:26px 0 0;border-top:1px solid var(--line);padding:26px 0 60px}
+.notes h3{font-size:13px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;margin-bottom:12px}
+.notes ul{margin-left:18px;font-size:13.5px;color:#4a4a46;line-height:1.9}
+.notes li b{font-weight:600;color:var(--ink)}
+.notes .made{margin-top:24px;font-size:12px;color:#9a9a94}
+
+@media (max-width:800px){
+  .wrap{padding:0 16px}
+  header{padding:40px 0 26px}
+  .grid{grid-template-columns:1fr;gap:16px;padding:24px 0 12px}
+  .item .body{padding:14px 16px 16px}
+  .item h2{font-size:16px}
+  .item p{font-size:13px}
+  .notes{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<!-- 실사용 시 아래 배지 한 줄을 삭제하세요 -->
+<div class="demo-badge">디자인 시안</div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">Place Homepage · Design Drafts</div>
+    <h1>플레이스 홈페이지 시안 10종</h1>
+    <p>네이버 플레이스에 등록된 실제 매장 정보를 그대로 채운 원페이지 홈페이지 시안입니다. 상호와 정보만 바꾸면 어떤 매장에도 적용할 수 있습니다.</p>
+    <div class="meta">
+      <span>샘플 매장 <b>카페굿웨더 범계</b></span>
+      <span>경기 안양시 동안구 평촌대로217번길 25 동화프라자 3층</span>
+      <span>매일 12:30 – 23:00</span>
+      <span>사진 출처 <b>네이버 플레이스</b></span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <a class="item" href="01.html">
+      <div class="shot t1" role="img" aria-label="시안 01 미니멀 화이트 화면"><div class="no">01</div></div>
+      <div class="body">
+        <h2>미니멀 화이트 <span>Minimal White</span></h2>
+        <p>큰 타이포와 여백 중심. 사진은 작게 두고 이름과 정보를 또렷하게. 차분한 매장에 맞습니다.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="02.html">
+      <div class="shot t2" role="img" aria-label="시안 02 다크 프리미엄 화면"><div class="no">02</div></div>
+      <div class="body">
+        <h2>다크 프리미엄 <span>Dark Premium</span></h2>
+        <p>블랙과 골드, 세리프 제목. 저녁 영업이나 예약 케이크처럼 단가가 높은 메뉴를 앞세울 때.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="03.html">
+      <div class="shot t3" role="img" aria-label="시안 03 카페 감성 화면"><div class="no">03</div></div>
+      <div class="body">
+        <h2>카페 감성 <span>Cozy Cafe</span></h2>
+        <p>베이지·브라운에 둥근 모서리, 폴라로이드 카드. 사진과 분위기를 먼저 보여주는 카페형.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="04.html">
+      <div class="shot t4" role="img" aria-label="시안 04 그린 내추럴 화면"><div class="no">04</div></div>
+      <div class="body">
+        <h2>그린 내추럴 <span>Green Natural</span></h2>
+        <p>세이지 그린과 번호 섹션. 클린한 인상으로 웰니스·브런치 매장에 어울립니다.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="05.html">
+      <div class="shot t5" role="img" aria-label="시안 05 레드 임팩트 화면"><div class="no">05</div></div>
+      <div class="body">
+        <h2>레드 임팩트 <span>Red Impact</span></h2>
+        <p>강한 대비와 큰 가격 숫자. 메뉴와 가격을 첫 화면부터 밀어붙이는 식당형.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="06.html">
+      <div class="shot t6" role="img" aria-label="시안 06 블루 클린 화면"><div class="no">06</div></div>
+      <div class="body">
+        <h2>블루 클린 <span>Blue Clean</span></h2>
+        <p>정보 표 중심의 신뢰감 있는 구성. 병원·뷰티·학원처럼 안내가 중요한 업종에 그대로 씁니다.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="07.html">
+      <div class="shot t7" role="img" aria-label="시안 07 매거진 에디토리얼 화면"><div class="no">07</div></div>
+      <div class="body">
+        <h2>매거진 에디토리얼 <span>Editorial</span></h2>
+        <p>잡지 같은 세리프 제목과 비대칭 그리드, 드롭캡. 이야기를 읽히는 홈페이지.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="08.html">
+      <div class="shot t8" role="img" aria-label="시안 08 모던 카드 그리드 화면"><div class="no">08</div></div>
+      <div class="body">
+        <h2>모던 카드 그리드 <span>Card Grid</span></h2>
+        <p>SaaS 스타일 카드 블록. 정보가 많은 매장도 한눈에 정리되어 보입니다.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="09.html">
+      <div class="shot t9" role="img" aria-label="시안 09 풀스크린 스토리 화면"><div class="no">09</div></div>
+      <div class="body">
+        <h2>풀스크린 스토리 <span>Full-screen Story</span></h2>
+        <p>섹션마다 화면을 가득 채우는 사진. 스크롤하며 매장을 둘러보는 구성입니다.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+
+    <a class="item" href="10.html">
+      <div class="shot t10" role="img" aria-label="시안 10 갤러리 중심 화면"><div class="no">10</div></div>
+      <div class="body">
+        <h2>갤러리 중심 <span>Gallery First</span></h2>
+        <p>사진이 주인공. 텍스트는 최소로 두고 메이슨리 갤러리로 공간과 메뉴를 보여줍니다.</p>
+        <span class="go">시안 보기 →</span>
+      </div>
+    </a>
+  </main>
+
+  <section class="notes">
+    <h3>안내</h3>
+    <ul>
+      <li><b>샘플 데이터</b> — 상호·주소·전화·영업시간·메뉴·가격은 네이버 플레이스에 등록된 실제 정보(2026.12.05 메뉴 기준)입니다.</li>
+      <li><b>사진</b> — 시안 검토용으로 네이버 플레이스에 공개된 매장 사진을 사용했습니다. 실제 서비스에서는 사업주가 제공·승인한 사진만 사용합니다.</li>
+      <li><b>시안 표시</b> — 각 페이지 우측 상단의 ‘디자인 시안’ 배지는 실사용 시 삭제합니다. 검색 노출 방지를 위해 모든 페이지에 noindex를 넣었습니다.</li>
+      <li><b>적용</b> — 상호·업종·주소·전화·영업시간·메뉴만 바꾸면 다른 매장에 그대로 쓸 수 있습니다. 모바일 하단에 전화·카카오톡 버튼이 고정됩니다.</li>
+    </ul>
+    <div class="made">주식회사 비전에서 제작</div>
+  </section>
+</div>
+</body>
+</html>
